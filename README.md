@@ -21,8 +21,8 @@ A Portuguese-language corporate website for Wosch Software, presenting custom so
 Clone this repository and serve the static files locally, for example:
 
 ```bash
-git clone https://github.com/Woschbrayan/WoschSoftware_Site.git
-cd WoschSoftware_Site
+git clone https://github.com/Woschbrayan/wosch-software-website.git
+cd wosch-software-website
 python3 -m http.server 8000
 ```
 
