@@ -1,7 +1,6 @@
 /**
  * Wosch Software – scripts globais
- * Incluir com: <script src="js/main.js?v=1"></script>
- * Ao publicar, altere ?v=1 para ?v=2 (ou data) para evitar cache.
+ * Ao publicar uma mudança, aumente o ?v= no index.html para evitar cache.
  */
 
 (function () {
@@ -43,7 +42,10 @@
       if (!href || href === '#') return;
       e.preventDefault();
       var target = document.querySelector(href);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      if (!target) return;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+      history.pushState(null, '', href);
     });
   });
 })();
@@ -64,11 +66,14 @@
   var lastCard = originals[originals.length - 1];
   var cloneLast = lastCard.cloneNode(true);
   cloneLast.classList.remove('hero-slide-card--active');
+  cloneLast.inert = true;
   track.insertBefore(cloneLast, track.firstChild);
   var clone0 = originals[0].cloneNode(true);
   var clone1 = originals[1].cloneNode(true);
   clone0.classList.remove('hero-slide-card--active');
+  clone0.inert = true;
   clone1.classList.remove('hero-slide-card--active');
+  clone1.inert = true;
   track.appendChild(clone0);
   track.appendChild(clone1);
 
@@ -260,40 +265,9 @@
 (function () {
   'use strict';
 
-  /* ----- Mapa do Brasil (usa dados de js/BrazilMap.js) ----- */
+  /* ----- Mapa do Brasil (usa dados de js/brazil-map.js) ----- */
   var container = document.querySelector('.quem-spotlight');
   if (!container) return;
-
-  function extractStatesFromSource(source) {
-    var anchor = 'const STATES = [';
-    var anchorIdx = source.indexOf(anchor);
-    if (anchorIdx === -1) return null;
-
-    var start = source.indexOf('[', anchorIdx);
-    if (start === -1) return null;
-
-    var depth = 0;
-    var end = -1;
-    for (var i = start; i < source.length; i++) {
-      var ch = source[i];
-      if (ch === '[') depth++;
-      if (ch === ']') {
-        depth--;
-        if (depth === 0) {
-          end = i;
-          break;
-        }
-      }
-    }
-    if (end === -1) return null;
-
-    var arrayText = source.slice(start, end + 1);
-    try {
-      return Function('"use strict"; return (' + arrayText + ');')();
-    } catch (e) {
-      return null;
-    }
-  }
 
   function renderBrazilMap(states) {
     if (!states || !states.length) return;
@@ -328,14 +302,5 @@
     container.insertBefore(mapLayer, container.firstChild);
   }
 
-  fetch('js/BrazilMap.js')
-    .then(function (res) { return res.ok ? res.text() : ''; })
-    .then(function (source) {
-      if (!source) return;
-      var states = extractStatesFromSource(source);
-      renderBrazilMap(states);
-    })
-    .catch(function () {
-      /* fallback visual já existe no CSS */
-    });
+  renderBrazilMap(window.BRAZIL_STATES);
 })();

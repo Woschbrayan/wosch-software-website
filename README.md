@@ -1,24 +1,26 @@
-# Wosch Software — Corporate Website
+# Wosch Software Website
 
-A Portuguese-language corporate website for Wosch Software, presenting custom software development, web and mobile applications, systems integration, APIs and AI automation services.
+Corporate website for Wosch Software, in Portuguese. HTML, CSS and JavaScript, with no framework and no build step.
 
-## Technical overview
+![Top of the home page](docs/home.jpg)
 
-- HTML5 and CSS for the responsive page layout.
-- JavaScript for navigation, page interactions and presentation behavior.
-- Locally organized brand assets, stylesheets, icons and scripts.
-- Service, company, process and contact sections.
+## Features
 
-## Project structure
+- Services carousel, working method, map of Brazil and contact by WhatsApp
+- Layout for phones and desktops
+- Respects the reduced-motion setting: no automatic carousel, particles or smooth scrolling
+- No external requests: fonts and images are served with the site
 
-- `index.html` — Main website.
-- `css/` — Stylesheets.
-- `js/` — Client-side scripts.
-- `img/`, `Logos/`, `favicon/` — Visual assets.
+## Structure
 
-## Run locally
+- `index.html`: the page
+- `css/styles.css`: styles; `css/fonts.css`: the Poppins font
+- `js/main.js`: menu, carousel, particles and map
+- `js/brazil-map.js`: outlines of the states
+- `img/`: images in WebP; `img/artwork/` holds artwork the page does not use yet
+- `check-links.test.js`: checks links, anchors and image sizes
 
-Clone this repository and serve the static files locally, for example:
+## Run it
 
 ```bash
 git clone https://github.com/Woschbrayan/wosch-software-website.git
@@ -26,10 +28,29 @@ cd wosch-software-website
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000 in your browser.
+Open http://localhost:8000. To publish, copy the files to any static host. When a style or script changes, raise its `?v=` number in `index.html` so browsers fetch the new one.
+
+## Tests
+
+With Node.js 22 or newer:
+
+```bash
+node --test
+```
+
+## Performance
+
+Loading the whole page at desktop size, measured in Chrome without cache:
+
+| | Before | After |
+|---|---:|---:|
+| Transferred | 15.3 MB | 0.5 MB |
+| Stylesheet | 95 KB | 66 KB |
+
+Images were resized and converted to WebP, and unused styles were removed. Screenshots of both versions were compared pixel by pixel.
 
 ## Scope
 
-This repository is a presentation website, not the source code of the commercial systems or services described on the site. Use local or demo data when evaluating it.
+This is the presentation site only. The commercial systems it describes are not in this repository.
 
 **Author:** [Brayan Wosch](https://github.com/Woschbrayan)
